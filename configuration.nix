@@ -33,15 +33,6 @@
   # Środowiska graficzne (ly + dwm + odchudzona Plasma 6)
   services.displayManager.ly.enable = true;
   services.desktopManager.plasma6.enable = true;
-  services.xserver = {
-    enable = true;
-    windowManager.dwm = {
-      enable = true;
-      package = pkgs.dwm.overrideAttrs (old: {
-        src = /etc/nixos/dwm;
-      });
-    };
-  };
 
   # Wykluczenie zbędnych aplikacji KDE z Plasmy 6
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
