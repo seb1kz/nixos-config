@@ -30,8 +30,7 @@
     modesetting.enable = true;
   };
 
-  # Środowiska graficzne (ly + dwm + odchudzona Plasma 6)
-  services.displayManager.ly.enable = true;
+  services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
   # Wykluczenie zbędnych aplikacji KDE z Plasmy 6
@@ -89,7 +88,6 @@
   # Czcionki
   fonts.packages = with pkgs; [
     jetbrains-mono
-    nerd-fonts.comic-shanns-mono
   ];
 
   # Pakiety systemowe
@@ -109,9 +107,6 @@
     obs-studio
     prismlauncher
     osu-lazer
-    (slstatus.overrideAttrs (old: {
-      src = /etc/nixos/slstatus;
-    }))
   ];
 
   system.stateVersion = "26.05";
