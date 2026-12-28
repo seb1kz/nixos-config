@@ -53,6 +53,7 @@
 
   # window manager
   services.xserver.enable = true;
+  services.xserver.displayManager.startx.enable = true;
   services.xserver.windowManager.oxwm.enable = true;
 
   programs.zsh = {
