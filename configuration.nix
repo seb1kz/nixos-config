@@ -51,6 +51,10 @@
     shell = pkgs.zsh;
   };
 
+  # window manager
+  services.xserver.enable = true;
+  services.xserver.windowManager.oxwm.enable = true;
+
   programs.zsh = {
     enable = true;
     autosuggestions.enable = true;
