@@ -10,7 +10,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Sieć i czas
-  networking.hostName = "nixos";
+  networking.hostName = "nix";
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Warsaw";
 
@@ -29,22 +29,6 @@
     open = true;
     modesetting.enable = true;
   };
-
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-
-  # Wykluczenie zbędnych aplikacji KDE z Plasmy 6
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    elisa                  # odtwarzacz muzyki
-    gwenview               # przeglądarka zdjęć
-    okular                 # czytnik PDF
-    kate                   # zaawansowany edytor tekstu
-    khelpcenter            # centrum pomocy
-    konsole                # terminal KDE (masz już alacritty)
-    plasma-browser-integration
-    print-manager          # obsługa drukarek
-    kwalletmanager         # menedżer portfela (masz keepassxc)
-  ];
 
   # Dźwięk (PipeWire)
   security.rtkit.enable = true;
