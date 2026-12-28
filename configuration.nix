@@ -78,14 +78,12 @@
     };
   };
 
-  # Programy z dedykowanymi modułami
   programs.steam.enable = true;
   programs.java = {
     enable = true;
     package = pkgs.jdk21;
   };
 
-  # Czcionki
   fonts.packages = with pkgs; [
     jetbrains-mono
   ];
@@ -102,10 +100,7 @@
     alacritty
     librewolf
     keepassxc
-    obsidian
-    gimp
     obs-studio
-    prismlauncher
     osu-lazer
   ];
 
