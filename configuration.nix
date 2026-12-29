@@ -81,6 +81,11 @@
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     gcc
+    rofi
+    flameshot
+    feh
+    xrandr
+    xinput
     git
     vim
     wget
