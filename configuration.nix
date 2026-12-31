@@ -60,10 +60,16 @@
     enable = true;
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
-    ohMyZsh = {
-      enable = true;
-      theme = "cloud";
-      plugins = [ "git" ];
+  };
+
+  programs.starship = {
+    enable = true;
+    settings = {
+      add_newline = false;
+      character = {
+        success_symbol = "[➜](bold green)";
+        error_symbol = "[✗](bold red)";
+      };
     };
   };
 
@@ -74,7 +80,7 @@
   };
 
   fonts.packages = with pkgs; [
-    jetbrains-mono
+    nerd-fonts.jetbrains-mono
   ];
 
   # Pakiety systemowe
@@ -97,5 +103,5 @@
     obs-studio
   ];
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
