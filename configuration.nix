@@ -95,7 +95,6 @@
     librewolf
     keepassxc
     obs-studio
-    osu-lazer
   ];
 
   system.stateVersion = "26.05";
