@@ -5,16 +5,13 @@
     ./hardware-configuration.nix
   ];
 
-  # Bootloader
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Sieć i czas
   networking.hostName = "nix";
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Warsaw";
 
-  # Język i układ klawiatury
   i18n.defaultLocale = "pl_PL.UTF-8";
   console.keyMap = "pl2";
   services.xserver.xkb = {
@@ -22,7 +19,6 @@
     variant = "";
   };
 
-  # Grafika i NVIDIA
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
@@ -30,7 +26,6 @@
     modesetting.enable = true;
   };
 
-  # Dźwięk (PipeWire)
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -39,11 +34,9 @@
     pulse.enable = true;
   };
 
-  # Wydajność / ZRAM
   zramSwap.enable = true;
   services.power-profiles-daemon.enable = true;
 
-  # Użytkownik i powłoka
   users.users.sebastian = {
     isNormalUser = true;
     description = "sebastian";
@@ -51,7 +44,6 @@
     shell = pkgs.zsh;
   };
 
-  # window manager
   services.xserver.enable = true;
   services.xserver.displayManager.startx.enable = true;
   services.xserver.windowManager.oxwm.enable = true;
@@ -83,7 +75,6 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  # Pakiety systemowe
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     gcc
@@ -100,7 +91,6 @@
     alacritty
     librewolf
     keepassxc
-    obs-studio
   ];
 
   system.stateVersion = "26.11";
