@@ -36,7 +36,7 @@ local colors = {
 }
 
 local tags = { "1", "2", "3", "4", "5", "6" }
-local bar_font = "JetBrains Mono ExtraBold:size=12"
+local bar_font = "Mononoki Nerd Font:style=ExtraBold:size=12"
 
 local blocks = {
     oxwm.bar.block.datetime({
