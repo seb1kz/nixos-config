@@ -79,8 +79,18 @@
   };
 
   fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
+    mononoki
+    nerd-fonts.mononoki
   ];
+
+  fontconfig = {
+      enable = true;
+      defaultFonts = {
+        monospace = [ "Mononoki Nerd Font" "Mononoki" ];
+      };
+    };
+  };
+  
 
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
