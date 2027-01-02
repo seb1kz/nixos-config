@@ -5,7 +5,16 @@
     ./hardware-configuration.nix
   ];
 
-  boot.loader.grub.enable = true
+  boot.loader = {
+    systemd-boot.enable = false;
+    efi.canTouchEfiVariables = true;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+    };
+  };
+  
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nix";
