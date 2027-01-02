@@ -15,8 +15,6 @@
     };
   };
   
-  boot.loader.efi.canTouchEfiVariables = true;
-
   networking.hostName = "nix";
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Warsaw";
