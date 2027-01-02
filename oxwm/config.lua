@@ -62,8 +62,6 @@ oxwm.set_layout_symbol("tiling", "")
 oxwm.set_layout_symbol("normie", "")
 oxwm.set_layout_symbol("tabbed", "")
 
-oxwm.set_attach_method("aside")
-
 -------------------------------------------------------------------------------
 -- Appearance
 -------------------------------------------------------------------------------
