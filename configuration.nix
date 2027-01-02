@@ -12,9 +12,11 @@
       enable = true;
       efiSupport = true;
       device = "nodev";
+      splashImage = /etc/nixos/mroz.png;
+      gfxmodeEfi = "1080x1080";
     };
   };
-  
+
   networking.hostName = "nix";
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Warsaw";
@@ -73,6 +75,15 @@
   };
 
   programs.steam.enable = true;
+  programs.appimage = {
+  enable = true;
+  binfmt = true;
+  package = pkgs.appimage-run.override {
+    extraPkgs = pkgs: [
+      pkgs.icu
+      ];
+    };
+  };
   programs.java = {
     enable = true;
     package = pkgs.jdk21;
@@ -82,15 +93,6 @@
     mononoki
     nerd-fonts.mononoki
   ];
-
-  fontconfig = {
-      enable = true;
-      defaultFonts = {
-        monospace = [ "Mononoki Nerd Font" "Mononoki" ];
-      };
-    };
-  };
-  
 
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
@@ -108,6 +110,8 @@
     alacritty
     librewolf
     keepassxc
+    unzip
+    pkgs.mpv
   ];
 
   system.stateVersion = "26.11";
